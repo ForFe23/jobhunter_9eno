@@ -23,14 +23,12 @@ docs/
   connection-info.html
 ```
 
-## Variables de entorno
-
-Crear `back/.env` a partir de `back/.env.example`.
+## Variables de entorno actuales
 
 ```env
 PORT=3000
 NODE_ENV=development
-DATABASE_URL=postgres://YOUR_USER:YOUR_PASSWORD@YOUR_HOST:YOUR_PORT/YOUR_DATABASE
+DATABASE_URL=postgres://forfe:Gb24617bV2@186.71.192.250:55432/odss_jobhunter_db?sslmode=disable
 ```
 
 ## Ejecucion
@@ -61,7 +59,3 @@ npm run test:smoke
 La referencia de conexion, esquema y pasos basicos estan en:
 
 - [docs/connection-info.html](docs/connection-info.html)
-
-## Nota
-
-Este repositorio no incluye credenciales reales ni llaves activas. Reemplaza los placeholders por tus valores de entorno antes de ejecutar.
