@@ -1,0 +1,10 @@
+back/node_modules/
+back/.env
+back/.env.*
+!back/.env.example
+
+front/.git
+
+.DS_Store
+Thumbs.db
+front/.git.local-backup

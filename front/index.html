@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ODSS JobHunter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">H</div>
+      <div>
+        <h1>ODSS JobHunter</h1>
+        <p>Del descubrimiento a la contratación, en un mapa.</p>
+      </div>
+    </div>
+    <div class="role-switch" role="tablist" aria-label="Rol">
+      <button id="candidateTab" class="active" type="button">Candidato</button>
+      <button id="recruiterTab" type="button">Reclutador</button>
+    </div>
+  </header>
+
+  <section class="profile-strip" id="candidateProfile">
+    <label>Nombre
+      <input id="profileName" value="Fernanda Pérez" autocomplete="name" />
+    </label>
+    <label>Email
+      <input id="profileEmail" value="fernanda.demo@odss.local" autocomplete="email" />
+    </label>
+    <label>Teléfono
+      <input id="profilePhone" value="097178364" autocomplete="tel" />
+    </label>
+    <button id="refreshJourneyBtn" type="button" class="ghost-btn">Actualizar seguimiento</button>
+  </section>
+
+  <section class="toolbar" id="candidateToolbar">
+    <input id="searchInput" placeholder="Buscar cargo, área o empresa" />
+    <select id="companyFilter"><option value="all">Empresa: todas</option></select>
+    <select id="areaFilter"><option value="all">Área: todas</option></select>
+    <select id="contractFilter"><option value="all">Contrato: todos</option></select>
+    <label class="range-label">Cercanía
+      <input type="range" id="radiusFilter" min="1" max="20" value="6" />
+      <span id="radiusValue">6 km</span>
+    </label>
+    <label class="switch-row">
+      <input type="checkbox" id="firstJobFilter" />
+      <span>Primer empleo</span>
+    </label>
+  </section>
+
+  <main class="layout">
+    <aside class="panel list-panel" id="jobList"></aside>
+
+    <section class="panel map-panel">
+      <div class="map-head">
+        <div>
+          <strong id="mapTitle">Mapa de oportunidades</strong>
+          <span id="mapSubtitle">Quito, radio activo</span>
+        </div>
+        <button id="locateBtn" type="button" class="icon-btn" title="Centrar en Quito">⌖</button>
+      </div>
+      <div id="map"></div>
+    </section>
+
+    <aside class="panel details" id="details">
+      <h2>Selecciona una vacante</h2>
+      <p>El detalle abre escaparate, aplicación express, reto, curso y seguimiento.</p>
+    </aside>
+  </main>
+
+  <section class="recruiter-shell hidden" id="recruiterShell">
+    <div class="panel recruiter-form">
+      <h2>Perfil de empresa</h2>
+      <div class="form-grid">
+        <label>Empresa<input id="companyNameInput" value="Nova Salud Tech" /></label>
+        <label>Industria<input id="industryInput" value="Tecnología" /></label>
+        <label>Reclutador<input id="recruiterNameInput" value="Reclutadora Demo" /></label>
+        <label>Email<input id="recruiterEmailInput" value="reclutadora.demo@odss.local" /></label>
+        <label>Dirección<input id="companyAddressInput" value="Av. Amazonas y República, Quito" /></label>
+        <label>Referencia<input id="companyReferenceInput" value="Sector Mall El Jardín" /></label>
+      </div>
+      <button id="saveCompanyBtn" type="button" class="btn-main">Registrar empresa</button>
+      <p id="companyResult" class="inline-status"></p>
+    </div>
+
+    <div class="panel recruiter-form">
+      <h2>Crear oferta geolocalizada</h2>
+      <div class="form-grid">
+        <label>Título<input id="jobTitleInput" value="Junior Developer" /></label>
+        <label>Área<input id="jobAreaInput" value="Sistemas" /></label>
+        <label>Contrato
+          <select id="jobEmploymentInput">
+            <option value="part_time">Medio tiempo</option>
+            <option value="full_time">Tiempo completo</option>
+            <option value="internship">Pasantía</option>
+          </select>
+        </label>
+        <label>Sueldo<input id="jobSalaryInput" type="number" value="800" min="0" /></label>
+        <label>Latitud<input id="jobLatInput" type="number" step="0.0001" value="-0.1801" /></label>
+        <label>Longitud<input id="jobLngInput" type="number" step="0.0001" value="-78.4844" /></label>
+      </div>
+      <label>Descripción<textarea id="jobDescriptionInput">Desarrollo junior para productos digitales con acompañamiento del equipo senior.</textarea></label>
+      <div class="check-row">
+        <label><input id="zeroExperienceInput" type="checkbox" checked /> Cero experiencia</label>
+        <label><input id="psychometricInput" type="checkbox" checked /> Test obligatorio</label>
+      </div>
+      <div id="salaryInsight" class="salary-insight">Calculando promedio de zona...</div>
+      <button id="publishJobBtn" type="button" class="btn-main">Publicar oferta</button>
+    </div>
+
+    <div class="panel recruiter-board">
+      <div class="board-head">
+        <h2>Radar de talentos</h2>
+        <select id="recruiterCompanySelect"></select>
+      </div>
+      <div id="recruiterDashboard" class="radar-grid"></div>
+    </div>
+  </section>
+
+  <dialog id="applyDialog">
+    <form method="dialog" id="applyForm" class="modal-form">
+      <button type="button" class="xclose" data-close="applyDialog">×</button>
+      <h3>¿Quieres aplicar con tu perfil actual?</h3>
+      <p class="modal-sub">Confirma tus datos para enviar tu perfil en un clic.</p>
+      <div class="field-grid">
+        <label>Nombre completo<input id="fullName" required /></label>
+        <label>Email<input id="email" type="email" required /></label>
+        <label>Teléfono<input id="phone" required pattern="^[0-9+\-\s]{7,30}$" /></label>
+      </div>
+      <menu class="modal-actions">
+        <button value="cancel" class="btn-muted">Cancelar</button>
+        <button value="default" class="btn-main">Aplicar</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="testDialog">
+    <div class="modal-form challenge-modal">
+      <button type="button" class="xclose" data-close="testDialog">×</button>
+      <h3>Reto de Talento</h3>
+      <p class="modal-sub">Responde rápido. Al finalizar verás compatibilidad y curso sugerido.</p>
+      <div id="challengeBody"></div>
+      <div id="coursePanel" class="course-panel hidden"></div>
+      <menu class="modal-actions">
+        <button id="completeChallengeBtn" type="button" class="btn-main">Terminar reto</button>
+      </menu>
+    </div>
+  </dialog>
+
+  <dialog id="mapJobDialog">
+    <form method="dialog" id="mapJobForm" class="modal-form map-job-modal">
+      <button type="button" class="xclose" data-close="mapJobDialog">×</button>
+      <h3>Publicar oferta en este punto</h3>
+      <p class="modal-sub" id="mapJobAddress">Selecciona los detalles principales y confirma la publicación.</p>
+      <div class="field-grid">
+        <label>Título<input id="mapJobTitleInput" required /></label>
+        <label>Área<input id="mapJobAreaInput" required /></label>
+        <label>Contrato
+          <select id="mapJobEmploymentInput">
+            <option value="part_time">Medio tiempo</option>
+            <option value="full_time">Tiempo completo</option>
+            <option value="internship">Pasantía</option>
+          </select>
+        </label>
+        <label>Sueldo<input id="mapJobSalaryInput" type="number" min="0" required /></label>
+      </div>
+      <label>Descripción<textarea id="mapJobDescriptionInput" required></textarea></label>
+      <div class="check-row">
+        <label><input id="mapZeroExperienceInput" type="checkbox" /> Cero experiencia</label>
+        <label><input id="mapPsychometricInput" type="checkbox" /> Test obligatorio</label>
+      </div>
+      <menu class="modal-actions">
+        <button value="cancel" class="btn-muted">Cancelar</button>
+        <button value="default" class="btn-main">Publicar aquí</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="chatDialog">
+    <form method="dialog" id="chatForm" class="modal-form chat-modal">
+      <button type="button" class="xclose" data-close="chatDialog">×</button>
+      <div class="chat-head">
+        <div>
+          <h3 id="chatTitle">Chat en vivo</h3>
+          <p class="modal-sub" id="chatSubtitle">Conversación de postulación</p>
+        </div>
+        <span id="chatStatus" class="live-pill">En vivo</span>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-composer">
+        <input id="chatInput" placeholder="Escribe un mensaje..." maxlength="2000" autocomplete="off" />
+        <button id="sendChatBtn" type="submit" class="btn-main">Enviar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobHunter - Connection Info</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121933;
+      --text: #e7ecff;
+      --muted: #a7b0d6;
+      --accent: #69a7ff;
+      --border: #25305e;
+      --code: #0a0f1e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, var(--bg), #0f1630);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+    h1, h2 { margin: 0 0 12px; }
+    p { color: var(--muted); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    pre {
+      background: var(--code);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      overflow: auto;
+      color: #d8e3ff;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 10px;
+      margin: 8px 0;
+    }
+    .k { color: var(--text); font-weight: 600; }
+    .v { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>JobHunter Connection Info</h1>
+    <p>Referencia minima para conectar el proyecto a PostgreSQL y ejecutar el backend localmente.</p>
+
+    <section class="card">
+      <h2>Stack</h2>
+      <div class="kv"><div class="k">Frontend</div><div class="v">HTML + CSS + JavaScript vanilla</div></div>
+      <div class="kv"><div class="k">Backend</div><div class="v">Node.js + Express 5</div></div>
+      <div class="kv"><div class="k">Base de datos</div><div class="v">PostgreSQL + PostGIS</div></div>
+      <div class="kv"><div class="k">Esquema</div><div class="v"><code>jobhunter</code></div></div>
+    </section>
+
+    <section class="card">
+      <h2>Variables de entorno</h2>
+      <pre>PORT=3000
+NODE_ENV=development
+DATABASE_URL=postgres://YOUR_USER:YOUR_PASSWORD@YOUR_HOST:YOUR_PORT/YOUR_DATABASE</pre>
+    </section>
+
+    <section class="card">
+      <h2>Plantilla de conexion</h2>
+      <pre>postgres://YOUR_USER:YOUR_PASSWORD@YOUR_HOST:YOUR_PORT/YOUR_DATABASE</pre>
+      <div class="kv"><div class="k">Usuario</div><div class="v"><code>YOUR_USER</code></div></div>
+      <div class="kv"><div class="k">Password</div><div class="v"><code>YOUR_PASSWORD</code></div></div>
+      <div class="kv"><div class="k">Host</div><div class="v"><code>YOUR_HOST</code></div></div>
+      <div class="kv"><div class="k">Puerto</div><div class="v"><code>YOUR_PORT</code></div></div>
+      <div class="kv"><div class="k">Database</div><div class="v"><code>YOUR_DATABASE</code></div></div>
+    </section>
+
+    <section class="card">
+      <h2>Comandos tipicos</h2>
+      <pre>cd back
+npm install
+npm run db:inspect
+npm run db:init
+npm start</pre>
+    </section>
+
+    <section class="card">
+      <h2>Notas</h2>
+      <p>Este archivo documenta solo placeholders. No se publican credenciales reales ni llaves activas en el repositorio.</p>
+    </section>
+  </main>
+</body>
+</html>
